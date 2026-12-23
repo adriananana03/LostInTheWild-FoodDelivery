@@ -1,0 +1,17 @@
+location_id,name,type,elevation,risk_level,supplies
+L01,Pine Gate,trailhead,120,1,water|radio
+L02,Moss Camp,camp,260,2,food|water
+L03,Eagle Lookout,lookout,540,3,radio
+L04,Silver Creek,water,180,2,water
+L05,Fern Ranger Station,ranger_station,210,1,first_aid|radio|food
+L06,Granite Pass,pass,760,5,none
+L07,Orchid Camp,camp,390,3,food
+L08,North Medical Post,medical,330,1,first_aid|water
+L09,Cedar Supply Depot,supply_depot,145,2,food|water|rope|radio
+L10,Cloud Ridge,lookout,920,5,radio
+L11,Bamboo Crossing,crossing,275,3,rope
+L12,Sunset Shelter,shelter,480,2,food|first_aid
+L13,Hidden Falls,water,430,4,water
+L14,South Ranger Station,ranger_station,190,1,first_aid|radio
+L15,Isolated Cave,shelter,610,5,none
+
