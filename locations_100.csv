@@ -1,0 +1,101 @@
+location_id,name,type,elevation,risk_level,supplies
+R0001,Stesen Rider Flat Seri Indah,rider_station,1523,3,none
+R0002,Warung Mee Goreng Kak Ros,restaurant,1214,4,none
+R0003,Kedai Kari Ayam Siti,restaurant,1237,1,first_aid
+R0004,Stesen Rider Kondominium Desa,rider_station,574,1,curry|water|sambal
+R0005,Gerai Laksa Aminah,restaurant,1965,3,curry
+R0006,Kedai Bakso Kak Ros,restaurant,1657,1,sambal|first_aid
+R0007,Stesen Rider Taman Melati,rider_station,1997,4,none
+R0008,Kafe Nasi Kandar Encik Hassan,restaurant,1447,1,first_aid|curry
+R0009,Warung Nasi Kandar Kak Ros,restaurant,783,3,rice
+R0010,Apartmen Permai No 21,customer,1377,3,sambal|curry
+R0011,Stesen Rider Flat Seri Indah,rider_station,1498,2,first_aid
+R0012,Gerai Bakso Aminah,restaurant,1731,1,sambal
+R0013,Kedai Laksa Ah Chong,restaurant,1875,5,rice|curry
+R0014,Stesen Rider Apartmen Permai,rider_station,815,4,water
+R0015,Restoran Mee Goreng Siti,restaurant,1843,5,first_aid|water
+R0016,Apartmen Permai No 29,customer,1015,1,first_aid
+R0017,Kedai Mee Goreng Encik Rahman,restaurant,786,5,first_aid|rice|curry
+R0018,Rumah Teres No 71,customer,1398,1,none
+R0019,Stesen Rider Rumah Teres,rider_station,895,2,rice|sambal
+R0020,Taman Mawar No 93,customer,1044,1,first_aid|curry
+R0021,Stesen Rider Rumah Teres,rider_station,770,2,curry
+R0022,Stesen Rider Taman Mawar,rider_station,234,3,water|rice
+R0023,Kondominium Desa No 8,customer,1944,1,first_aid
+R0024,Gerai Kari Ayam Pak Long,restaurant,1356,4,curry
+R0025,Stesen Rider Pangsapuri Harmoni,rider_station,1980,2,first_aid|water
+R0026,Stesen Rider Kondominium Desa,rider_station,902,5,water|sambal
+R0027,Flat Seri Indah No 32,customer,697,1,rice
+R0028,Stesen Rider Kondominium Desa,rider_station,150,1,rice
+R0029,Kedai Nasi Lemak Muthu,restaurant,1057,2,none
+R0030,Taman Melati No 28,customer,1185,4,first_aid
+R0031,Gerai Bakso Siti,restaurant,203,4,none
+R0032,Flat Anggerik No 53,customer,829,3,rice|first_aid|water
+R0033,Warung Roti Canai Siti,restaurant,575,4,curry|water|rice
+R0034,Kedai Sate Pak Long,restaurant,108,5,none
+R0035,Kedai Roti Canai Encik Rahman,restaurant,1775,4,water|first_aid|rice
+R0036,Warung Bakso Pak Ali,restaurant,871,5,sambal|water|curry
+R0037,Stesen Rider Taman Melati,rider_station,612,2,curry
+R0038,Kafe Nasi Campur Pak Ali,restaurant,1201,4,rice|first_aid
+R0039,Stesen Rider Pangsapuri Harmoni,rider_station,1972,5,none
+R0040,Warung Kari Ayam Encik Hassan,restaurant,1387,2,none
+R0041,Flat Seri Indah No 73,customer,1222,1,first_aid
+R0042,Stesen Rider Flat Seri Indah,rider_station,423,3,first_aid|sambal|curry
+R0043,Restoran Bakso Encik Rahman,restaurant,1907,1,water|sambal
+R0044,Gerai Sup Ayam Encik Hassan,restaurant,155,5,none
+R0045,Kafe Nasi Kandar Encik Rahman,restaurant,761,3,rice|curry
+R0046,Gerai Nasi Campur Aminah,restaurant,1372,5,none
+R0047,Flat Seri Indah No 18,customer,1525,5,rice|first_aid
+R0048,Restoran Nasi Kandar Encik Hassan,restaurant,421,3,sambal
+R0049,Stesen Rider Taman Melati,rider_station,1304,4,rice|first_aid
+R0050,Taman Mawar No 1,customer,335,4,curry|sambal
+R0051,Stesen Rider Flat Anggerik,rider_station,234,1,none
+R0052,Stesen Rider Pangsapuri Harmoni,rider_station,1714,3,none
+R0053,Stesen Rider Pangsapuri Harmoni,rider_station,751,1,curry|rice|first_aid
+R0054,Kondominium Desa No 88,customer,729,5,rice
+R0055,Pangsapuri Harmoni No 31,customer,1810,4,curry
+R0056,Warung Laksa Ah Chong,restaurant,331,1,sambal
+R0057,Taman Mawar No 61,customer,1677,4,curry
+R0058,Rumah Teres No 30,customer,1356,2,rice
+R0059,Apartmen Permai No 36,customer,1985,3,none
+R0060,Flat Anggerik No 87,customer,1801,3,rice|first_aid
+R0061,Kafe Nasi Kandar Pak Ali,restaurant,1226,4,none
+R0062,Apartmen Permai No 56,customer,793,5,none
+R0063,Restoran Nasi Lemak Ah Chong,restaurant,1069,5,none
+R0064,Stesen Rider Kondominium Desa,rider_station,1948,3,water|rice
+R0065,Stesen Rider Apartmen Permai,rider_station,1479,3,none
+R0066,Stesen Rider Rumah Teres,rider_station,610,5,sambal|water|first_aid
+R0067,Warung Bakso Ah Chong,restaurant,1170,3,first_aid
+R0068,Taman Mawar No 39,customer,1614,5,curry|water
+R0069,Stesen Rider Apartmen Permai,rider_station,442,5,water|first_aid|sambal
+R0070,Pangsapuri Harmoni No 85,customer,586,5,none
+R0071,Stesen Rider Apartmen Permai,rider_station,1681,2,none
+R0072,Stesen Rider Rumah Teres,rider_station,306,1,curry
+R0073,Warung Sate Encik Hassan,restaurant,937,4,none
+R0074,Stesen Rider Kondominium Desa,rider_station,307,1,water|first_aid|rice
+R0075,Gerai Roti Canai Encik Rahman,restaurant,939,2,rice|curry|first_aid
+R0076,Apartmen Permai No 97,customer,918,2,first_aid|water|sambal
+R0077,Stesen Rider Taman Melati,rider_station,572,5,sambal|curry|first_aid
+R0078,Kondominium Desa No 36,customer,561,3,rice|sambal|first_aid
+R0079,Flat Seri Indah No 18,customer,789,2,curry
+R0080,Stesen Rider Kondominium Desa,rider_station,854,4,none
+R0081,Taman Melati No 54,customer,428,4,none
+R0082,Taman Mawar No 98,customer,616,4,water|rice|curry
+R0083,Kondominium Desa No 63,customer,897,4,sambal
+R0084,Gerai Laksa Ah Chong,restaurant,1888,2,water
+R0085,Stesen Rider Taman Mawar,rider_station,1321,4,first_aid|rice|water
+R0086,Gerai Mee Goreng Pak Ali,restaurant,438,4,water|sambal
+R0087,Apartmen Permai No 98,customer,1714,1,sambal|water|curry
+R0088,Taman Mawar No 96,customer,1954,3,none
+R0089,Kedai Nasi Lemak Pak Ali,restaurant,1723,1,curry
+R0090,Stesen Rider Pangsapuri Harmoni,rider_station,974,1,curry
+R0091,Stesen Rider Kondominium Desa,rider_station,1245,5,sambal|first_aid|rice
+R0092,Stesen Rider Flat Seri Indah,rider_station,226,5,sambal
+R0093,Restoran Sup Ayam Ah Chong,restaurant,1419,2,curry|rice|sambal
+R0094,Restoran Sup Ayam Kak Ros,restaurant,716,5,none
+R0095,Apartmen Permai No 9,customer,1689,4,rice|water
+R0096,Gerai Laksa Kak Timah,restaurant,365,5,water
+R0097,Stesen Rider Rumah Teres,rider_station,1218,3,water|first_aid|sambal
+R0098,Kondominium Desa No 12,customer,1541,4,water|curry
+R0099,Stesen Rider Flat Anggerik,rider_station,1747,3,rice|water
+R0100,Gerai Roti Canai Muthu,restaurant,1807,5,sambal|first_aid
