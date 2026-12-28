@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Food Delivery Wars - Rider Dispatch System</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 20px auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #2c3e50; }
+        .section { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        button { padding: 8px 16px; margin: 4px; cursor: pointer; background: #3498db; color: white; border: none; border-radius: 4px; }
+        button:hover { background: #2980b9; }
+        select, input { padding: 6px; margin: 4px; border: 1px solid #ccc; border-radius: 4px; }
+        #output { background: #1e1e1e; color: #00ff00; padding: 15px; border-radius: 8px; font-family: Consolas, monospace; white-space: pre-wrap; min-height: 200px; }
+    </style>
+</head>
+<body>
+    <h1>🚚 Food Delivery Wars - Rider Dispatch System</h1>
+    <p>Topic 6 GUI | BWS21103 Data Structure and Algorithms</p>
+
+    <div class="section">
+        <h3>1. Data & Sorting</h3>
+        <button onclick="showLocations()">Display Locations</button>
+        <button onclick="showTrails()">Display Trails</button>
+        <select id="sortKey">
+            <option value="name">Sort by Name</option>
+            <option value="elevation">Sort by Elevation</option>
+            <option value="risk_level">Sort by Risk Level</option>
+        </select>
+        <select id="sortAlgo">
+            <option value="insertion">Insertion Sort</option>
+            <option value="merge">Merge Sort</option>
+        </select>
+        <button onclick="runSort()">Run Sort</button>
+    </div>
+
+    <div class="section">
+        <h3>2. Search</h3>
+        <select id="searchKey">
+            <option value="location_id">Location ID</option>
+            <option value="name">Name</option>
+            <option value="risk_level">Risk Level</option>
+        </select>
+        <input id="searchTarget" placeholder="Target">
+        <button onclick="runLinearSearch()">Linear Search</button>
+        <button onclick="runBinarySearch()">Binary Search</button>
+    </div>
+
+    <div class="section">
+        <h3>3. Pathfinding</h3>
+        Start: <input id="startNode" value="L01" style="width:80px">
+        Dest: <input id="destNode" value="L10" style="width:80px">
+        Weight: <select id="weight">
+            <option value="distance">Distance</option>
+            <option value="travel_time">Travel Time</option>
+            <option value="danger_score">Danger Score</option>
+        </select>
+        <br>
+        <button onclick="runDFS()">DFS Reachable</button>
+        <button onclick="runBFS()">BFS Fewest Segments</button>
+        <button onclick="runDijkstra()">Dijkstra Min Cost</button>
+    </div>
+
+    <div class="section">
+        <h3>4. Trail Disruption</h3>
+        Source: <input id="chgSrc" value="L01" style="width:80px">
+        Dest: <input id="chgDst" value="L09" style="width:80px">
+        <select id="chgStatus">
+            <option value="closed">Close Trail</option>
+            <option value="open">Reopen Trail</option>
+        </select>
+        <button onclick="runTrailChange()">Apply & Recalculate</button>
+    </div>
+
+    <div class="section">
+        <h3>Output Log</h3>
+        <div id="output">Click any button to start...</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
