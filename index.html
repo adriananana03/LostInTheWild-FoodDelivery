@@ -2,91 +2,316 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Food Delivery Wars - Rider Dispatch System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Delivery Wars — Rider Dispatch System</title>
 <style>
-  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #e2e8f0; padding: 30px; max-width: 1200px; margin: auto; }
-  h1 { color: #38bdf8; }
-  .section { background: #1e293b; padding: 20px; border-radius: 8px; border-left: 4px solid #38bdf8; margin-bottom: 20px; }
-  button { padding: 10px 18px; margin: 4px; cursor: pointer; background: #38bdf8; color: #0f172a; border: none; border-radius: 6px; font-weight: bold; }
-  button:hover { background: #fff; }
-  select, input { padding: 8px; margin: 4px; border-radius: 6px; border: none; background: #334155; color: white; }
-  #output { background: #000; color: #00ff88; padding: 15px; border-radius: 8px; font-family: Consolas, monospace; white-space: pre-wrap; min-height: 300px; margin-top: 20px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #fff0f6 0%, #ffe0ec 50%, #ffd6e7 100%);
+    color: #4a1c2f;
+    min-height: 100vh;
+    padding: 30px 20px;
+  }
+
+  /* Header */
+  .header {
+    max-width: 1200px;
+    margin: 0 auto 25px;
+    background: linear-gradient(135deg, #ff6fa5 0%, #ff8fb8 50%, #ffa6c9 100%);
+    border-radius: 24px;
+    padding: 30px 40px;
+    box-shadow: 0 10px 30px rgba(255, 111, 165, 0.35);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: "🛵";
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 6em;
+    opacity: 0.25;
+  }
+  .header h1 {
+    font-size: 2.2em;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .header .subtitle {
+    font-size: 1.05em;
+    opacity: 0.95;
+    margin-bottom: 14px;
+  }
+  .team-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .team-badge {
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.5);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Info bar */
+  .info-bar {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    background: white;
+    border: 2px solid #ffb3d1;
+    border-radius: 14px;
+    padding: 12px 20px;
+    font-size: 0.95em;
+    color: #d6336c;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(255, 111, 165, 0.1);
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    border-top: 5px solid #ff6fa5;
+    box-shadow: 0 6px 18px rgba(255, 111, 165, 0.12);
+    transition: transform 0.2s;
+  }
+  .section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(255, 111, 165, 0.2);
+  }
+  .section h2 {
+    font-size: 1.15em;
+    color: #d6336c;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hint {
+    font-size: 0.82em;
+    color: #a8567a;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  button {
+    padding: 10px 18px;
+    margin: 4px 4px 4px 0;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff6fa5, #ff8fb8);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9em;
+    transition: all 0.2s;
+    box-shadow: 0 3px 8px rgba(255, 111, 165, 0.3);
+  }
+  button:hover {
+    background: linear-gradient(135deg, #d6336c, #ff6fa5);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(255, 111, 165, 0.4);
+  }
+  button.secondary {
+    background: linear-gradient(135deg, #c77dff, #e0aaff);
+  }
+  button.secondary:hover {
+    background: linear-gradient(135deg, #9d4edd, #c77dff);
+  }
+  button.demo-btn {
+    background: linear-gradient(135deg, #ffb703, #ffd166);
+    color: #6b3f00;
+  }
+  button.demo-btn:hover {
+    background: linear-gradient(135deg, #f59e0b, #ffb703);
+  }
+
+  select, input {
+    padding: 9px 12px;
+    margin: 4px 4px 4px 0;
+    border: 2px solid #ffd6e7;
+    border-radius: 10px;
+    background: #fff9fc;
+    color: #4a1c2f;
+    font-size: 0.9em;
+    font-family: inherit;
+  }
+  select:focus, input:focus {
+    outline: none;
+    border-color: #ff6fa5;
+  }
+
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .label { font-size: 0.88em; color: #a8567a; font-weight: 600; min-width: 70px; }
+
+  .output-section {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #1a0f14 0%, #2d1a24 100%);
+    border-top: 5px solid #ff6fa5;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(255, 111, 165, 0.2);
+  }
+  .output-section h2 { color: #ffa6c9; }
+  #output {
+    background: #0d0608;
+    color: #ffb3d1;
+    padding: 18px;
+    border-radius: 12px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.88em;
+    white-space: pre-wrap;
+    min-height: 240px;
+    max-height: 420px;
+    overflow-y: auto;
+    line-height: 1.6;
+  }
 </style>
 </head>
 <body>
 
-<h1>🚚 Food Delivery Wars — Rider Dispatch System</h1>
-<p>Topic 6 | BWS21103 Data Structure & Algorithms</p>
-
-<div class="section">
-  <h2>1. Display Data</h2>
-  <button onclick="showLocations()">Display Locations</button>
-  <button onclick="showTrails()">Display Trails</button>
+<!-- HEADER -->
+<div class="header">
+  <h1>🛵 Food Delivery Wars</h1>
+  <div class="subtitle">Rider Dispatch System — Topic 6 | BWS21103 Data Structure & Algorithms</div>
+  <div class="team-badges">
+    <span class="team-badge">👩‍💻 Nur Aqmar Najwa</span>
+    <span class="team-badge">👩‍💻 Adriana Syawalnie</span>
+    <span class="team-badge">👩‍💻 Asyahirah Batrisyia</span>
+    <span class="team-badge">👩‍💻 Nur Atikah</span>
+  </div>
 </div>
 
-<div class="section">
-  <h2>2. Sort</h2>
-  <select id="sortKey">
-    <option value="name">Name</option>
-    <option value="elevation">Elevation</option>
-    <option value="risk_level">Risk Level</option>
-  </select>
-  <select id="sortAlgo">
-    <option value="insertion">Insertion Sort</option>
-    <option value="merge">Merge Sort</option>
-  </select>
-  <button onclick="runSort()">Run Sort</button>
+<!-- INFO BAR -->
+<div class="info-bar" id="infoBar">
+  ✅ Loaded 15 locations and 24 trails — graph has 15 vertices
 </div>
 
-<div class="section">
-  <h2>3. Search</h2>
-  <select id="searchKey">
-    <option value="location_id">Location ID</option>
-    <option value="name">Name</option>
-    <option value="risk_level">Risk Level</option>
-  </select>
-  <input id="searchTarget" placeholder="e.g. 2">
-  <button onclick="runLinear()">Linear Search</button>
-  <button onclick="runBinary()">Binary Search</button>
-</div>
+<!-- GRID -->
+<div class="grid">
 
-<div class="section">
-  <h2>4. Pathfinding</h2>
-  Start: <input id="start" value="L01" style="width:70px">
-  Dest: <input id="dest" value="L10" style="width:70px">
-  Weight: 
-  <select id="weight">
-    <option value="distance">Distance</option>
-    <option value="travel_time">Travel Time</option>
-    <option value="danger_score">Danger Score</option>
-  </select>
-  <br>
-  <button onclick="runDFS()">DFS</button>
-  <button onclick="runBFS()">BFS</button>
-  <button onclick="runDijkstra()">Dijkstra</button>
-</div>
+  <!-- SECTION 1: Display -->
+  <div class="section">
+    <h2>📋 1. Display Data</h2>
+    <p class="hint">View all 15 locations and 24 trails from CSV.</p>
+    <button onclick="showLocations()">Display Locations</button>
+    <button onclick="showTrails()">Display Trails</button>
+  </div>
 
-<div class="section">
-  <h2>5. Trail Disruption</h2>
-  Src: <input id="chgSrc" value="L01" style="width:70px">
-  Dst: <input id="chgDst" value="L09" style="width:70px">
-  <select id="chgStatus">
-    <option value="closed">Close</option>
-    <option value="open">Reopen</option>
-  </select>
-  <button onclick="runTrailChange()">Apply & Recalculate</button>
-</div>
+  <!-- SECTION 2: Sort -->
+  <div class="section">
+    <h2>🔀 2. Sort Locations</h2>
+    <p class="hint">Sort by name, elevation or risk. Stable, non-mutating.</p>
+    <div class="row">
+      <span class="label">Sort by:</span>
+      <select id="sortKey">
+        <option value="name">Name</option>
+        <option value="elevation">Elevation</option>
+        <option value="risk_level">Risk Level</option>
+      </select>
+      <select id="sortAlgo">
+        <option value="insertion">Insertion Sort</option>
+        <option value="merge">Merge Sort</option>
+      </select>
+    </div>
+    <button onclick="runSort()">Run Sort</button>
+  </div>
 
-<div class="section">
-  <h2>6. Quick Demo</h2>
-  <button onclick="runDemo()">▶ Run Full Demo</button>
-  <button onclick="clearLog()">Clear Output</button>
-</div>
+  <!-- SECTION 3: Search -->
+  <div class="section">
+    <h2>🔍 3. Search Locations</h2>
+    <p class="hint">Binary search auto-sorts ascending first.</p>
+    <div class="row">
+      <span class="label">Search by:</span>
+      <select id="searchKey">
+        <option value="location_id">Location ID</option>
+        <option value="name">Name</option>
+        <option value="risk_level">Risk Level</option>
+      </select>
+      <input id="searchTarget" placeholder="e.g. 2" style="width:90px">
+    </div>
+    <button onclick="runLinear()">Linear Search</button>
+    <button onclick="runBinary()" class="secondary">Binary Search</button>
+  </div>
 
-<div id="output">Click a button to start...</div>
+  <!-- SECTION 4: Pathfinding -->
+  <div class="section">
+    <h2>🗺️ 4. Pathfinding</h2>
+    <p class="hint">DFS reachability, BFS fewest segments, Dijkstra min cost.</p>
+    <div class="row">
+      <span class="label">Start:</span>
+      <input id="start" value="L01" style="width:70px">
+      <span class="label">Dest:</span>
+      <input id="dest" value="L10" style="width:70px">
+    </div>
+    <div class="row">
+      <span class="label">Weight:</span>
+      <select id="weight">
+        <option value="distance">Distance (km)</option>
+        <option value="travel_time">Travel Time (min)</option>
+        <option value="danger_score">Danger Score</option>
+      </select>
+    </div>
+    <button onclick="runDFS()">DFS</button>
+    <button onclick="runBFS()">BFS</button>
+    <button onclick="runDijkstra()" class="secondary">Dijkstra</button>
+  </div>
+
+  <!-- SECTION 5: Trail Disruption -->
+  <div class="section">
+    <h2>🔄 5. Trail Disruption</h2>
+    <p class="hint">Close or reopen a trail. Graph rebuilds automatically.</p>
+    <div class="row">
+      <span class="label">Source:</span>
+      <input id="chgSrc" value="L01" style="width:70px">
+      <span class="label">Dest:</span>
+      <input id="chgDst" value="L09" style="width:70px">
+    </div>
+    <div class="row">
+      <span class="label">Status:</span>
+      <select id="chgStatus">
+        <option value="closed">Close Trail</option>
+        <option value="open">Reopen Trail</option>
+      </select>
+    </div>
+    <button onclick="runTrailChange()">Apply & Recalculate</button>
+  </div>
+
+  <!-- SECTION 6: Quick Demo -->
+  <div class="section">
+    <h2>⚡ 6. Quick Demo</h2>
+    <p class="hint">Run full demo automatically — sort, search, BFS, Dijkstra.</p>
+    <button onclick="runDemo()" class="demo-btn">▶ Run Full Demo</button>
+    <button onclick="clearLog()">Clear Output</button>
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="output-section">
+    <h2>📺 Output Log</h2>
+    <div id="output">Click any button above to start...</div>
+  </div>
+
+</div>
 
 <script>
-// ====== DATA (SAMA MACAM CSV) ======
+// ====== DATA (sama macam CSV) ======
 const locationsData = `location_id,name,type,elevation,risk_level,supplies
 L01,Pine Gate,trailhead,120,1,water|radio
 L02,Moss Camp,camp,260,2,food|water
@@ -130,7 +355,6 @@ L11,L14,3.4,50,2,open
 L12,L13,2.0,31,3,open
 L13,L14,4.1,60,3,closed`;
 
-// ====== PARSE ======
 function parseCSV(text) {
   const lines = text.trim().split('\n');
   const headers = lines[0].split(',');
@@ -162,7 +386,6 @@ function buildGraph() {
 }
 buildGraph();
 
-// ====== OUTPUT ======
 function log(msg) {
   const out = document.getElementById('output');
   out.textContent += '\n' + msg;
@@ -170,7 +393,6 @@ function log(msg) {
 }
 function clearLog() { document.getElementById('output').textContent = ''; }
 
-// ====== SORTING ======
 function insertionSort(arr, key, desc) {
   const res = arr.map(x => ({...x}));
   for (let i = 1; i < res.length; i++) {
@@ -193,7 +415,6 @@ function mergeSort(arr, key, desc) {
   return res.concat(L.slice(i)).concat(R.slice(j));
 }
 
-// ====== SEARCHING ======
 function linearSearch(arr, key, target) { return arr.filter(r => r[key] == target); }
 function binarySearch(arr, key, target) {
   let lo = 0, hi = arr.length - 1, found = -1;
@@ -209,7 +430,6 @@ function binarySearch(arr, key, target) {
   return arr.slice(L, R+1);
 }
 
-// ====== PATHFINDING ======
 function dfs(start) {
   const visited = new Set(), order = [], stack = [start];
   while (stack.length) {
@@ -269,7 +489,6 @@ function pathCost(path, weight) {
   return total;
 }
 
-// ====== UI FUNCTIONS ======
 function showLocations() {
   clearLog();
   log(`--- Locations (${locations.length}) ---`);
