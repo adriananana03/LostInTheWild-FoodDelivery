@@ -1,81 +1,376 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Food Delivery Wars - Rider Dispatch System</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 20px auto; padding: 20px; background: #f5f5f5; }
-        h1 { color: #2c3e50; }
-        .section { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        button { padding: 8px 16px; margin: 4px; cursor: pointer; background: #3498db; color: white; border: none; border-radius: 4px; }
-        button:hover { background: #2980b9; }
-        select, input { padding: 6px; margin: 4px; border: 1px solid #ccc; border-radius: 4px; }
-        #output { background: #1e1e1e; color: #00ff00; padding: 15px; border-radius: 8px; font-family: Consolas, monospace; white-space: pre-wrap; min-height: 200px; }
-    </style>
+<meta charset="UTF-8">
+<title>Food Delivery Wars - Rider Dispatch System</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #e2e8f0; padding: 30px; max-width: 1200px; margin: auto; }
+  h1 { color: #38bdf8; }
+  .section { background: #1e293b; padding: 20px; border-radius: 8px; border-left: 4px solid #38bdf8; margin-bottom: 20px; }
+  button { padding: 10px 18px; margin: 4px; cursor: pointer; background: #38bdf8; color: #0f172a; border: none; border-radius: 6px; font-weight: bold; }
+  button:hover { background: #fff; }
+  select, input { padding: 8px; margin: 4px; border-radius: 6px; border: none; background: #334155; color: white; }
+  #output { background: #000; color: #00ff88; padding: 15px; border-radius: 8px; font-family: Consolas, monospace; white-space: pre-wrap; min-height: 300px; margin-top: 20px; }
+</style>
 </head>
 <body>
-    <h1>🚚 Food Delivery Wars - Rider Dispatch System</h1>
-    <p>Topic 6 GUI | BWS21103 Data Structure and Algorithms</p>
 
-    <div class="section">
-        <h3>1. Data & Sorting</h3>
-        <button onclick="showLocations()">Display Locations</button>
-        <button onclick="showTrails()">Display Trails</button>
-        <select id="sortKey">
-            <option value="name">Sort by Name</option>
-            <option value="elevation">Sort by Elevation</option>
-            <option value="risk_level">Sort by Risk Level</option>
-        </select>
-        <select id="sortAlgo">
-            <option value="insertion">Insertion Sort</option>
-            <option value="merge">Merge Sort</option>
-        </select>
-        <button onclick="runSort()">Run Sort</button>
-    </div>
+<h1>🚚 Food Delivery Wars — Rider Dispatch System</h1>
+<p>Topic 6 | BWS21103 Data Structure & Algorithms</p>
 
-    <div class="section">
-        <h3>2. Search</h3>
-        <select id="searchKey">
-            <option value="location_id">Location ID</option>
-            <option value="name">Name</option>
-            <option value="risk_level">Risk Level</option>
-        </select>
-        <input id="searchTarget" placeholder="Target">
-        <button onclick="runLinearSearch()">Linear Search</button>
-        <button onclick="runBinarySearch()">Binary Search</button>
-    </div>
+<div class="section">
+  <h2>1. Display Data</h2>
+  <button onclick="showLocations()">Display Locations</button>
+  <button onclick="showTrails()">Display Trails</button>
+</div>
 
-    <div class="section">
-        <h3>3. Pathfinding</h3>
-        Start: <input id="startNode" value="L01" style="width:80px">
-        Dest: <input id="destNode" value="L10" style="width:80px">
-        Weight: <select id="weight">
-            <option value="distance">Distance</option>
-            <option value="travel_time">Travel Time</option>
-            <option value="danger_score">Danger Score</option>
-        </select>
-        <br>
-        <button onclick="runDFS()">DFS Reachable</button>
-        <button onclick="runBFS()">BFS Fewest Segments</button>
-        <button onclick="runDijkstra()">Dijkstra Min Cost</button>
-    </div>
+<div class="section">
+  <h2>2. Sort</h2>
+  <select id="sortKey">
+    <option value="name">Name</option>
+    <option value="elevation">Elevation</option>
+    <option value="risk_level">Risk Level</option>
+  </select>
+  <select id="sortAlgo">
+    <option value="insertion">Insertion Sort</option>
+    <option value="merge">Merge Sort</option>
+  </select>
+  <button onclick="runSort()">Run Sort</button>
+</div>
 
-    <div class="section">
-        <h3>4. Trail Disruption</h3>
-        Source: <input id="chgSrc" value="L01" style="width:80px">
-        Dest: <input id="chgDst" value="L09" style="width:80px">
-        <select id="chgStatus">
-            <option value="closed">Close Trail</option>
-            <option value="open">Reopen Trail</option>
-        </select>
-        <button onclick="runTrailChange()">Apply & Recalculate</button>
-    </div>
+<div class="section">
+  <h2>3. Search</h2>
+  <select id="searchKey">
+    <option value="location_id">Location ID</option>
+    <option value="name">Name</option>
+    <option value="risk_level">Risk Level</option>
+  </select>
+  <input id="searchTarget" placeholder="e.g. 2">
+  <button onclick="runLinear()">Linear Search</button>
+  <button onclick="runBinary()">Binary Search</button>
+</div>
 
-    <div class="section">
-        <h3>Output Log</h3>
-        <div id="output">Click any button to start...</div>
-    </div>
+<div class="section">
+  <h2>4. Pathfinding</h2>
+  Start: <input id="start" value="L01" style="width:70px">
+  Dest: <input id="dest" value="L10" style="width:70px">
+  Weight: 
+  <select id="weight">
+    <option value="distance">Distance</option>
+    <option value="travel_time">Travel Time</option>
+    <option value="danger_score">Danger Score</option>
+  </select>
+  <br>
+  <button onclick="runDFS()">DFS</button>
+  <button onclick="runBFS()">BFS</button>
+  <button onclick="runDijkstra()">Dijkstra</button>
+</div>
 
-    <script src="app.js"></script>
+<div class="section">
+  <h2>5. Trail Disruption</h2>
+  Src: <input id="chgSrc" value="L01" style="width:70px">
+  Dst: <input id="chgDst" value="L09" style="width:70px">
+  <select id="chgStatus">
+    <option value="closed">Close</option>
+    <option value="open">Reopen</option>
+  </select>
+  <button onclick="runTrailChange()">Apply & Recalculate</button>
+</div>
+
+<div class="section">
+  <h2>6. Quick Demo</h2>
+  <button onclick="runDemo()">▶ Run Full Demo</button>
+  <button onclick="clearLog()">Clear Output</button>
+</div>
+
+<div id="output">Click a button to start...</div>
+
+<script>
+// ====== DATA (SAMA MACAM CSV) ======
+const locationsData = `location_id,name,type,elevation,risk_level,supplies
+L01,Pine Gate,trailhead,120,1,water|radio
+L02,Moss Camp,camp,260,2,food|water
+L03,Eagle Lookout,lookout,540,3,radio
+L04,Silver Creek,water,180,2,water
+L05,Fern Ranger Station,ranger_station,210,1,first_aid|radio|food
+L06,Granite Pass,pass,760,5,none
+L07,Orchid Camp,camp,390,3,food
+L08,North Medical Post,medical,330,1,first_aid|water
+L09,Cedar Supply Depot,supply_depot,145,2,food|water|rope|radio
+L10,Cloud Ridge,lookout,920,5,radio
+L11,Bamboo Crossing,crossing,275,3,rope
+L12,Sunset Shelter,shelter,480,2,food|first_aid
+L13,Hidden Falls,water,430,4,water
+L14,South Ranger Station,ranger_station,190,1,first_aid|radio
+L15,Isolated Cave,shelter,610,5,none`;
+
+const trailsData = `source,destination,distance,travel_time,danger_score,status
+L01,L02,2.4,35,1,open
+L01,L04,3.0,42,2,open
+L01,L09,1.8,25,1,open
+L02,L03,3.2,55,2,open
+L02,L05,2.1,30,1,open
+L02,L07,4.6,68,3,open
+L03,L06,3.8,70,4,open
+L03,L08,4.0,62,2,open
+L04,L05,2.6,38,1,open
+L04,L11,3.3,48,3,open
+L05,L08,2.5,36,1,open
+L05,L09,2.8,40,1,open
+L06,L10,2.9,64,5,open
+L06,L12,4.2,78,4,open
+L07,L08,2.7,39,2,open
+L07,L11,2.2,33,2,open
+L07,L12,3.5,52,2,open
+L08,L12,2.4,34,1,open
+L09,L14,3.1,45,1,open
+L10,L13,3.6,72,5,open
+L11,L13,2.8,47,4,open
+L11,L14,3.4,50,2,open
+L12,L13,2.0,31,3,open
+L13,L14,4.1,60,3,closed`;
+
+// ====== PARSE ======
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  const headers = lines[0].split(',');
+  return lines.slice(1).map(line => {
+    const vals = line.split(',');
+    const obj = {};
+    headers.forEach((h, i) => obj[h.trim()] = (vals[i] || '').trim());
+    return obj;
+  });
+}
+
+let locations = parseCSV(locationsData).map(l => ({
+  ...l, elevation: parseInt(l.elevation), risk_level: parseInt(l.risk_level),
+  supplies: l.supplies === 'none' ? [] : l.supplies.split('|')
+}));
+let trails = parseCSV(trailsData).map(t => ({
+  ...t, distance: parseFloat(t.distance), travel_time: parseFloat(t.travel_time), danger_score: parseFloat(t.danger_score)
+}));
+let graph = {};
+
+function buildGraph() {
+  graph = {};
+  locations.forEach(l => graph[l.location_id] = {});
+  trails.filter(t => t.status.toLowerCase() === 'open').forEach(t => {
+    const e = { distance: t.distance, travel_time: t.travel_time, danger_score: t.danger_score };
+    graph[t.source][t.destination] = { ...e };
+    graph[t.destination][t.source] = { ...e };
+  });
+}
+buildGraph();
+
+// ====== OUTPUT ======
+function log(msg) {
+  const out = document.getElementById('output');
+  out.textContent += '\n' + msg;
+  out.scrollTop = out.scrollHeight;
+}
+function clearLog() { document.getElementById('output').textContent = ''; }
+
+// ====== SORTING ======
+function insertionSort(arr, key, desc) {
+  const res = arr.map(x => ({...x}));
+  for (let i = 1; i < res.length; i++) {
+    const cur = res[i]; let j = i - 1;
+    while (j >= 0 && (desc ? res[j][key] < cur[key] : res[j][key] > cur[key])) { res[j+1] = res[j]; j--; }
+    res[j+1] = cur;
+  }
+  return res;
+}
+function mergeSort(arr, key, desc) {
+  if (arr.length <= 1) return arr;
+  const mid = Math.floor(arr.length / 2);
+  const L = mergeSort(arr.slice(0, mid), key, desc);
+  const R = mergeSort(arr.slice(mid), key, desc);
+  const res = []; let i = 0, j = 0;
+  while (i < L.length && j < R.length) {
+    if (desc ? L[i][key] >= R[j][key] : L[i][key] <= R[j][key]) res.push(L[i++]);
+    else res.push(R[j++]);
+  }
+  return res.concat(L.slice(i)).concat(R.slice(j));
+}
+
+// ====== SEARCHING ======
+function linearSearch(arr, key, target) { return arr.filter(r => r[key] == target); }
+function binarySearch(arr, key, target) {
+  let lo = 0, hi = arr.length - 1, found = -1;
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (arr[mid][key] == target) { found = mid; break; }
+    if (arr[mid][key] < target) lo = mid + 1; else hi = mid - 1;
+  }
+  if (found === -1) return [];
+  let L = found, R = found;
+  while (L > 0 && arr[L-1][key] == target) L--;
+  while (R < arr.length-1 && arr[R+1][key] == target) R++;
+  return arr.slice(L, R+1);
+}
+
+// ====== PATHFINDING ======
+function dfs(start) {
+  const visited = new Set(), order = [], stack = [start];
+  while (stack.length) {
+    const v = stack.pop();
+    if (visited.has(v)) continue;
+    visited.add(v); order.push(v);
+    for (const n of Object.keys(graph[v] || {}).sort().reverse()) {
+      if (!visited.has(n)) stack.push(n);
+    }
+  }
+  return order;
+}
+function reconstruct(pred, dest) {
+  const path = []; let cur = dest;
+  while (cur !== null && cur !== undefined) { path.unshift(cur); cur = pred[cur]; }
+  return path;
+}
+function bfs(start, dest) {
+  const queue = [start], pred = { [start]: null };
+  let found = false;
+  while (queue.length) {
+    const v = queue.shift();
+    for (const n of Object.keys(graph[v] || {}).sort()) {
+      if (pred[n] !== undefined) continue;
+      pred[n] = v;
+      if (n === dest) { found = true; queue.length = 0; break; }
+      queue.push(n);
+    }
+  }
+  return found ? reconstruct(pred, dest) : [];
+}
+function dijkstra(start, dest, weight) {
+  const dist = { [start]: 0 }, pred = { [start]: null }, visited = new Set();
+  const heap = [[0, start]];
+  while (heap.length) {
+    heap.sort((a, b) => a[0] - b[0]);
+    const [d, v] = heap.shift();
+    if (visited.has(v)) continue;
+    visited.add(v);
+    if (v === dest) break;
+    for (const [n, edge] of Object.entries(graph[v] || {})) {
+      if (visited.has(n)) continue;
+      const nd = d + edge[weight];
+      if (nd < (dist[n] ?? Infinity)) { dist[n] = nd; pred[n] = v; heap.push([nd, n]); }
+    }
+  }
+  if (!(dest in dist)) return { path: [], cost: Infinity };
+  return { path: reconstruct(pred, dest), cost: dist[dest] };
+}
+function pathCost(path, weight) {
+  let total = 0;
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = path[i], b = path[i+1];
+    if (!graph[a] || !graph[a][b]) return NaN;
+    total += graph[a][b][weight];
+  }
+  return total;
+}
+
+// ====== UI FUNCTIONS ======
+function showLocations() {
+  clearLog();
+  log(`--- Locations (${locations.length}) ---`);
+  locations.forEach(l => log(`${l.location_id} | ${l.name} | elev ${l.elevation} | risk ${l.risk_level} | ${l.supplies.join(', ') || '-'}`));
+}
+function showTrails() {
+  clearLog();
+  log(`--- Trails (${trails.length}) ---`);
+  trails.forEach(t => log(`${t.source} <-> ${t.destination} | dist ${t.distance.toFixed(2)} | time ${t.travel_time.toFixed(2)} | danger ${t.danger_score.toFixed(2)} | ${t.status}`));
+}
+function runSort() {
+  const key = document.getElementById('sortKey').value;
+  const algo = document.getElementById('sortAlgo').value;
+  const res = algo === 'insertion' ? insertionSort(locations, key, false) : mergeSort(locations, key, false);
+  clearLog();
+  log(`Sorted ${res.length} records by '${key}' using ${algo}.`);
+  res.forEach(l => log(`${l.location_id} | ${l.name} | risk ${l.risk_level} | elev ${l.elevation}`));
+}
+function runLinear() {
+  const key = document.getElementById('searchKey').value;
+  let target = document.getElementById('searchTarget').value.trim();
+  if (key === 'risk_level') target = parseInt(target);
+  const matches = linearSearch(locations, key, target);
+  clearLog();
+  log(`Linear search ${key}=${target}: ${matches.length} match(es)`);
+  matches.forEach(l => log(`${l.location_id} | ${l.name} | risk ${l.risk_level}`));
+}
+function runBinary() {
+  const key = document.getElementById('searchKey').value;
+  let target = document.getElementById('searchTarget').value.trim();
+  if (key === 'risk_level') target = parseInt(target);
+  const sorted = mergeSort(locations, key, false);
+  clearLog();
+  log(`[notice] Binary search requires ascending sort. Auto-sorted.`);
+  const matches = binarySearch(sorted, key, target);
+  log(`Binary search ${key}=${target}: ${matches.length} match(es)`);
+  matches.forEach(l => log(`${l.location_id} | ${l.name} | risk ${l.risk_level}`));
+}
+function runDFS() {
+  const start = document.getElementById('start').value.trim();
+  if (!graph[start]) { clearLog(); log(`[error] Unknown location ${start}`); return; }
+  const order = dfs(start);
+  clearLog();
+  log(`DFS from ${start} visits ${order.length} location(s):`);
+  log(order.join(' -> '));
+}
+function runBFS() {
+  const start = document.getElementById('start').value.trim();
+  const dest = document.getElementById('dest').value.trim();
+  clearLog();
+  if (!graph[start] || !graph[dest]) { log('[error] Unknown location'); return; }
+  const path = bfs(start, dest);
+  if (!path.length) { log(`BFS ${start}->${dest}: no route`); return; }
+  log(`BFS (fewest segments): ${path.join(' -> ')} (distance = ${pathCost(path, 'distance').toFixed(2)})`);
+}
+function runDijkstra() {
+  const start = document.getElementById('start').value.trim();
+  const dest = document.getElementById('dest').value.trim();
+  const weight = document.getElementById('weight').value;
+  clearLog();
+  if (!graph[start] || !graph[dest]) { log('[error] Unknown location'); return; }
+  const { path, cost } = dijkstra(start, dest, weight);
+  if (!path.length) { log(`Dijkstra ${weight} ${start}->${dest}: unreachable`); return; }
+  log(`Dijkstra (${weight}): ${path.join(' -> ')} (cost = ${cost.toFixed(2)})`);
+}
+function runTrailChange() {
+  const src = document.getElementById('chgSrc').value.trim();
+  const dst = document.getElementById('chgDst').value.trim();
+  const status = document.getElementById('chgStatus').value;
+  clearLog();
+  if (!graph[src] || !graph[dst]) { log('[error] Unknown location'); return; }
+  const pre = dijkstra(src, dst, 'distance');
+  const trail = trails.find(t => (t.source === src && t.destination === dst) || (t.source === dst && t.destination === src));
+  if (!trail) { log(`Trail ${src}<->${dst} not found`); return; }
+  trail.status = status;
+  buildGraph();
+  log(`Trail ${src} <-> ${dst} is now ${status}. Graph rebuilt.`);
+  const post = dijkstra(src, dst, 'distance');
+  if (pre.path.length && !post.path.length) log(`Previous route ${pre.path.join(' -> ')} is NO LONGER AVAILABLE.`);
+  else if (pre.path.length && post.path.length && pre.path.join() !== post.path.join()) log(`Previous route ${pre.path.join(' -> ')} replaced by ${post.path.join(' -> ')} (cost ${post.cost.toFixed(2)}).`);
+  else if (post.path.length) log(`Route unchanged: ${post.path.join(' -> ')} (cost ${post.cost.toFixed(2)}).`);
+  const bfsPath = bfs(src, dst);
+  if (bfsPath.length) log(`BFS after change: ${bfsPath.join(' -> ')}`);
+}
+function runDemo() {
+  clearLog();
+  log('=== FULL DEMO ===');
+  showLocations();
+  log('\n--- Merge sort by risk_level ---');
+  const sorted = mergeSort(locations, 'risk_level', false);
+  sorted.slice(0, 5).forEach(l => log(`${l.location_id} | ${l.name} | risk ${l.risk_level}`));
+  log('\n--- Binary search risk_level=2 ---');
+  binarySearch(sorted, 'risk_level', 2).forEach(l => log(`${l.location_id} | ${l.name}`));
+  log('\n--- DFS from L01 ---');
+  log(dfs('L01').join(' -> '));
+  log('\n--- BFS L01 -> L10 ---');
+  log(bfs('L01', 'L10').join(' -> '));
+  log('\n--- Dijkstra L01 -> L10 (distance) ---');
+  const d = dijkstra('L01', 'L10', 'distance');
+  log(`${d.path.join(' -> ')} (cost ${d.cost.toFixed(2)})`);
+}
+</script>
 </body>
 </html>
